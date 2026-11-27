@@ -305,6 +305,10 @@
   .pair .sitbear{position:absolute;right:max(-4px,calc((12% - 92px)/2));bottom:24px;width:clamp(62px,15vw,92px);aspect-ratio:150/165;height:auto;z-index:4}
   .pair .pairgrass{position:relative;z-index:5;margin-top:-30px;height:52px}
 
+  .bigarrow{color:#3fae6c;width:58px;height:66px;margin:6px auto 2px;animation:pinBounce 1.3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(47,138,85,.35))}
+  .bigarrow svg{width:100%;height:100%}
+  .note.okmsg{display:block;margin-top:14px;padding:12px 14px;border-radius:14px;background:#e6f4ea;color:#256b42;font-weight:700;font-size:.95rem}
+
   /* Cantidad de personas */
   .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .pick button{padding:10px 6px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:700 1.35rem var(--fb);cursor:pointer;line-height:1.1}
@@ -522,10 +526,10 @@
         <input type="hidden" id="guestCount" value="1">
       </div>
       <p class="note" id="teamNote"></p>
-      <span class="arrow" aria-hidden="true">⬇</span>
+      <div class="bigarrow" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M30 4 V48" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M8 38 L30 62 L52 38" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="cta-wrap" id="ctaWrap">
         <span class="sp s1">✦</span><span class="sp s2">✧</span><span class="sp s3">✦</span><span class="sp s4">✧</span><span class="sp s5">✦</span><span class="sp s6">✦</span>
-        <button class="btn btn-cta" id="waBtn"><span class="row"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4.5 20.5l4.6-1.6c.9.3 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3zm-3.2 9.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm3.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm3.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg><span id="waLabel">Confirmar aquí</span></span><small id="waSub">Por WhatsApp · toma 10 segundos</small></button>
+        <button class="btn btn-cta" id="waBtn"><span class="row"><span aria-hidden="true">💌</span><span id="waLabel">Confirma aquí</span></span><small id="waSub">Toca aquí, solo toma 10 segundos</small></button>
       </div>
      </div>
     </div>
@@ -578,7 +582,7 @@ const CONFIG = {
   lugarDistrito: "La Victoria, Lima",
   // Conteo: manual (abajo) o automático con Google Sheets (sheetUrl)
   invitadosConfirmados: 0,
-  sheetUrl: "",                               // URL de Apps Script (termina en /exec)
+  sheetUrl: "https://script.google.com/macros/s/AKfycbw3ndtqplMqX7j4xefbJyLoiHfPEQj1jE_EZCkePdk5kYkhDniK0fVKcr9-XsWJQF7WpQ/exec",
   lugarNombre: "",                            // Opcional: nombre del local (ej. "Casa de los abuelitos")
   papitos: "Carol Vela & Keivein Martinez",   // Nombres en la sección "Mis papitos"
   regalosLink: "",                            // Opcional: link a tu lista de regalos ("" = sin botón VER LISTA)
@@ -685,19 +689,21 @@ function guestId(){
   if (!id){ id = Date.now().toString(36) + Math.random().toString(36).slice(2,8); lsSet("bs_id", id); }
   return id;
 }
-function saveRsvp(name, people){
-  if (!CONFIG.sheetUrl) return;
+let sending = false;
+async function sendRsvp(name, people){
   const body = JSON.stringify({ nombre:name, personas:people, id:guestId() });
-  let sent = false;
-  try { sent = navigator.sendBeacon(CONFIG.sheetUrl, new Blob([body], {type:"text/plain"})); } catch(e){}
-  if (!sent) fetch(CONFIG.sheetUrl, { method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain"}, body }).catch(()=>{});
-  // Actualiza el contador en pantalla sin esperar
-  const prevP = Number(lsGet("bs_people")||0);
-  counts.invitados += people - prevP;
-  lsSet("bs_people", people);
-  renderTally();
+  try {
+    const r = await fetch(CONFIG.sheetUrl, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body });
+    const d = await r.json().catch(()=>({ ok:true }));
+    return !(d && d.ok === false);
+  } catch(e) {
+    // Si el navegador no deja leer la respuesta, se envía igual (mismo ID: no se duplica)
+    try { await fetch(CONFIG.sheetUrl, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body }); return true; }
+    catch(e2){ return false; }
+  }
 }
-$("waBtn").addEventListener("click",()=>{
+$("waBtn").addEventListener("click", async ()=>{
+  if (sending) return;
   const name = $("guestName").value.trim();
   const people = Math.min(Math.max(Number($("guestCount").value)||1, 1), 3);
   if (!name){
@@ -705,11 +711,18 @@ $("waBtn").addEventListener("click",()=>{
     $("guestName").focus();
     return;
   }
-  saveRsvp(name, people);
-  let msg = `¡Hola! Soy ${name} y confirmo mi asistencia al baby shower de ${CONFIG.bebe} el domingo 31 de enero a las 5:00 p. m. 🎉`;
-  msg += `\nSomos: ${people} ${people === 1 ? "persona" : "personas"}`;
-  lsSet("bs_confirmed", "1"); markConfirmed();
-  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+  if (!CONFIG.sheetUrl){ $("teamNote").textContent = "La lista de invitados aún no está conectada."; return; }
+  sending = true; $("waBtn").disabled = true;
+  $("waLabel").textContent = "Enviando…"; $("waSub").textContent = "Un momentito 🧸"; $("teamNote").textContent = "";
+  const ok = await sendRsvp(name, people);
+  sending = false; $("waBtn").disabled = false;
+  if (ok){
+    lsSet("bs_confirmed", "1"); lsSet("bs_people", people); lsSet("bs_name", name);
+    markConfirmed(true); confetti(CONFETTI, 90);
+  } else {
+    $("waLabel").textContent = "Confirma aquí"; $("waSub").textContent = "Toca aquí, solo toma 10 segundos";
+    $("teamNote").textContent = "No se pudo enviar. Revisa tu internet e inténtalo de nuevo 🙏";
+  }
 });
 
 // Música
@@ -773,11 +786,17 @@ function confetti(colors, n){
 
 <script>
 /* ---------- Recordatorios para confirmar ---------- */
-function markConfirmed(){
-  const b = document.getElementById("waBtn");
-  // El botón sigue llamativo: la confirmación solo cuenta si envían el mensaje en WhatsApp
-  document.getElementById("waLabel").textContent = "Confirmar aquí, por favor";
-  document.getElementById("waSub").textContent = "Recuerda enviar el mensaje en WhatsApp";
+function markConfirmed(justSent){
+  let name = "", people = 1;
+  try { name = localStorage.getItem("bs_name") || ""; people = Number(localStorage.getItem("bs_people")) || 1; } catch(e){}
+  document.getElementById("waLabel").textContent = "Confirma aquí";
+  document.getElementById("waSub").textContent = "Toca aquí, solo toma 10 segundos";
+  if (justSent){
+    const n = document.getElementById("teamNote");
+    n.textContent = (name ? "✅ ¡Gracias, " + name + "! " : "✅ ¡Gracias! ") +
+      "Registramos " + people + (people === 1 ? " persona" : " personas") + ". Te esperamos el 31 de enero 🧸";
+    n.classList.add("okmsg");
+  }
   document.getElementById("rsvpBar").classList.remove("show");
   document.body.classList.remove("has-bar");
 }
@@ -874,7 +893,6 @@ $("fwd10").addEventListener("click", ()=>{ audio.currentTime = Math.min((T1||aud
   new MutationObserver(()=>{ if (el.textContent === last) return; last = el.textContent;
     el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); }).observe(el,{childList:true,characterData:true,subtree:true});
 });
-$("waBtn").addEventListener("click", ()=>{ if ($("guestName").value.trim()) confetti(CONFETTI, 60); });
 </script>
 </body>
 </html>
