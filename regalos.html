@@ -24,7 +24,10 @@
   .hbear{width:110px;height:121px;display:block;margin:14px auto 0;animation:float 3.4s ease-in-out infinite}
   h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:3.6rem;line-height:1;color:var(--olive-d);margin-top:4px}
   .for{font-family:'Fraunces',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--walnut);font-weight:600}
-  .intro{max-width:420px;margin:10px auto 0;font-family:'Fraunces',Georgia,serif;font-size:1.02rem;color:var(--ink)}
+  .intro{max-width:430px;margin:12px auto 0;font-family:'Fraunces',Georgia,serif;font-size:1.02rem;color:var(--ink);background:rgba(255,253,248,.72);border-radius:22px;padding:16px 18px;box-shadow:0 6px 18px rgba(72,82,58,.08)}
+  .intro p+p{margin-top:8px}
+  .intro .lead{font-weight:600;font-size:1.22rem;color:var(--olive-d)}
+  .intro .close{font-style:italic;color:var(--walnut);font-weight:600}
   .how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px auto 4px;max-width:528px}
   .how div{background:rgba(255,253,248,.75);border-radius:14px;padding:10px 6px;font-size:.78rem;font-weight:700;color:var(--muted)}
   .how b{display:block;font-size:1.3rem}
@@ -52,6 +55,23 @@
   .item.is-full .nm,.item.is-full .ico{opacity:.55}
   .undo{display:block;margin-top:4px;background:none;border:none;color:var(--walnut);font:700 .74rem 'Nunito',sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 
+  .gift-alt{position:relative;margin-top:26px;background:linear-gradient(180deg,#7a5236,#5e3e28);color:#f4ece0;border-radius:999px 999px 26px 26px;padding:74px 20px 24px;text-align:center;box-shadow:0 14px 30px rgba(94,62,40,.28)}
+  .gift-alt .ga-bear{position:absolute;left:50%;top:-30px;width:70px;height:64px;margin-left:-35px;animation:float 3s ease-in-out infinite}
+  .gift-alt h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.7rem;line-height:1.05;color:#fff;padding:0 .3em}
+  .gift-alt p{font-family:'Fraunces',Georgia,serif;font-size:1rem;color:#efe5d6;max-width:400px;margin:8px auto 0}
+  .ga-qr{display:inline-block;margin:18px auto 4px;background:#fffdf8;padding:12px 12px 8px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .ga-qr img{display:block;width:190px;height:190px;object-fit:contain;border-radius:8px}
+  .ga-cap{color:#5e3e28;font-weight:800;font-size:.85rem;margin-top:6px}
+  .ga-dl{display:inline-block;margin:8px 0 4px;text-decoration:none}
+  .ga-tip{font-size:.8rem !important;color:#e3cfb3 !important;margin-top:6px !important}
+  .ga-rows{display:grid;gap:10px;margin-top:16px;text-align:left}
+  .ga-row{background:rgba(255,253,248,.1);border:1px solid rgba(255,253,248,.2);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .ga-row small{display:block;color:#e3cfb3;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+  .ga-row b{display:block;color:#fff;font-size:1rem;letter-spacing:.02em;word-break:normal;overflow-wrap:break-word}
+  .ga-row .sub{color:#e3cfb3;font-size:.8rem}
+  .copy{border:none;cursor:pointer;background:linear-gradient(135deg,#e6c77e,#c4a15a);color:#3a3a2c;font:800 .78rem 'Nunito',sans-serif;border-radius:999px;padding:8px 12px;white-space:nowrap}
+  .copy.ok{background:#e6f4ea;color:#256b42}
+  .gift-alt .ga-thanks{font-style:italic;margin-top:16px;color:#ead9ae}
   footer{text-align:center;margin-top:26px;font-family:'Fraunces',Georgia,serif;color:var(--muted)}
   footer .s{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--olive-d)}
 
@@ -108,9 +128,14 @@
   <svg class="hbear" aria-hidden="true"><use href="#bear"/></svg>
   <h1>Lista de regalos</h1>
   <div class="for">para Mateo Luciano</div>
-  <p class="intro">Tu cariño y tu presencia son nuestro mejor regalo. Si deseas tener un detalle con nuestro bebé, aquí preparamos algunas ideas con mucho amor. 🤍</p>
+  <div class="intro">
+    <p class="lead">Tu presencia es nuestro mejor regalo. 🤍</p>
+    <p>Lo más importante para nosotros es que nos acompañes y celebres con nosotros la llegada de Mateo Luciano.</p>
+    <p>Si te nace traerle un detalle, aquí dejamos algunas ideas por si te sirven de inspiración. Si algo te gusta, puedes reservarlo aquí; y si prefieres sorprendernos con otra cosa, ¡también será bienvenida! Todo regalo hecho con cariño será recibido con mucha alegría.</p>
+    <p class="close">Te esperamos para compartir juntos este momento tan especial y divertirnos.</p>
+  </div>
   <div class="how">
-    <div><b>1</b>Elige un regalo</div>
+    <div><b>1</b>Si algo te gusta</div>
     <div><b>2</b>Toca “Lo regalo yo”</div>
     <div><b>3</b>Queda reservado ✓</div>
   </div>
@@ -120,6 +145,16 @@
 <div class="wrap">
   <div class="status" id="status">Cargando la lista…</div>
   <div id="list"></div>
+
+  <section class="gift-alt" id="aporte" hidden>
+    <svg class="ga-bear" aria-hidden="true"><use href="#bearface"/></svg>
+    <h2>¿No encontraste un regalo?</h2>
+    <p>Si prefieres tener un detalle con nosotros de otra forma, cualquier aporte será recibido con muchísimo amor y lo usaremos para preparar la llegada de Mateo Luciano. 🤍</p>
+    <div class="ga-qr" id="gaQrBox" hidden><img id="gaQr" alt="Código QR para el aporte"><div class="ga-cap" id="gaQrCap"></div><a class="copy ga-dl" id="gaDl" download="qr-yape-mateo-luciano.jpg">⬇ Guardar QR</a></div>
+    <div class="ga-rows" id="gaRows"></div>
+    <p class="ga-thanks">¡Gracias por acompañarnos en esta dulce espera!</p>
+  </section>
+
   <footer>
     <div class="s">¡Gracias!</div>
     <div>Con cariño, Carol &amp; Keivein</div>
@@ -163,14 +198,18 @@ const REGALOS = [
   ]},
   { cat:"Ropita", icono:"👕", items:[
     { codigo:"body-3-6", icono:"👕", nombre:"Bodies 3–6 meses", detalle:"Manga corta o larga", cupos:3 },
-    { codigo:"baberos", icono:"🥣", nombre:"Baberos", detalle:"Set", cupos:2 }
+    { codigo:"baberos", icono:"🥣", nombre:"Baberos", detalle:"Set", cupos:2 },
+    { codigo:"manta-swaddle", icono:"🧣", nombre:"Manta de algodón o swaddle", detalle:"Falabella", link:"https://www.falabella.com.pe/falabella-pe/category/cat12010468/Ropa-de-cuna", cupos:2 }
   ]},
-  { cat:"Hora del baño", icono:"🛁", items:[
-    { codigo:"toalla", icono:"🧺", nombre:"Toalla con capucha", detalle:"Suavecita", cupos:2 }
+  { cat:"Baño y cuidado", icono:"🛁", items:[
+    { codigo:"toalla", icono:"🧺", nombre:"Toalla con capucha", detalle:"Suavecita", cupos:2 },
+    { codigo:"aspirador-nasal", icono:"👃", nombre:"Aspirador nasal Nuby", detalle:"Inkafarma", link:"https://inkafarma.pe/producto/aspirador-nasal-nuby/973232", cupos:1 }
   ]},
   { cat:"Alimentación", icono:"🍼", items:[
     { codigo:"dr-brown", icono:"🍼", nombre:"Biberones anticólicos Dr. Brown's", detalle:"Set para recién nacido, boca estrecha · Oechsle", link:"https://www.oechsle.pe/dr-browns-biberon-dr-browns-set-para-recien-nacido-boca-estrecha-2284748/p", cupos:1 },
-    { codigo:"almohada-born", icono:"🤱", nombre:"Almohada para amamantar Born", detalle:"Nua", link:"https://nua.pe/products/almohada-para-amamantar-born", cupos:1 }
+    { codigo:"almohada-born", icono:"🤱", nombre:"Almohada para amamantar Born", detalle:"Nua", link:"https://nua.pe/products/almohada-para-amamantar-born", cupos:1 },
+    { codigo:"escobilla", icono:"🧽", nombre:"Escobilla para biberones", detalle:"Soft", link:"https://www.soft.com.pe/products/escobilla-para-biberones-rosado", cupos:1 },
+    { codigo:"protectores", icono:"🤍", nombre:"Protectores de lactancia Babyma", detalle:"Para mamá · Inkafarma", link:"https://inkafarma.pe/producto/protector-mamario-babyma/033189", cupos:2 }
   ]},
   { cat:"Descanso", icono:"🧸", items:[
     { codigo:"monitor", icono:"📹", nombre:"Monitor de bebé", detalle:"", cupos:1 }
@@ -181,6 +220,18 @@ const REGALOS = [
   ]}
 ];
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbw3ndtqplMqX7j4xefbJyLoiHfPEQj1jE_EZCkePdk5kYkhDniK0fVKcr9-XsWJQF7WpQ/exec";   // la misma URL de la invitación
+
+/* ✏️ APORTE (si prefieren no elegir un regalo). Deja vacío lo que no quieras mostrar. */
+const APORTE = {
+  qr: "qr-yape.jpg",   // imagen del QR subida al repositorio
+  qrTexto: "Escanéalo con Yape",
+  celular: "",         // número de Yape o Plin, ej. "923 367 903"
+  celularTitular: "",  // a nombre de quién aparece
+  banco: "BCP Soles",
+  titular: "Keivein Martinez",
+  cuenta: "193-14959855-0-62",
+  cci: "002 193 114959855062 16"   // se copia sin espacios
+};
 /* ========================================================== */
 
 const $ = id => document.getElementById(id);
@@ -302,6 +353,32 @@ function confetti(){
 if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window){
   document.querySelector(".back").addEventListener("click", e => { e.preventDefault(); window.parent.postMessage({ tipo:"cerrarRegalos" }, "*"); });
 }
+function renderAporte(){
+  const rows = [];
+  if (APORTE.celular) rows.push(["📱 " + (APORTE.qrTexto || "Yape / Plin"), APORTE.celular, APORTE.celularTitular]);
+  if (APORTE.cuenta)  rows.push(["🏦 Cuenta " + (APORTE.banco || ""), APORTE.cuenta, APORTE.titular]);
+  if (APORTE.cci)     rows.push(["🔁 CCI (desde otros bancos)", APORTE.cci, ""]);
+  if (!APORTE.qr && !rows.length) return;
+  $("aporte").hidden = false;
+  if (APORTE.qr){ $("gaQrBox").hidden = false; $("gaQr").src = APORTE.qr; $("gaQrCap").textContent = APORTE.qrTexto || ""; $("gaDl").href = APORTE.qr;
+    const tip = document.createElement("p"); tip.className = "ga-tip"; tip.textContent = "¿Lo ves desde tu celular? Toca “Guardar QR” y luego, en Yape, súbelo desde tu galería."; $("gaQrBox").after(tip); }
+  rows.forEach(([lbl, val, sub]) => {
+    const r = document.createElement("div"); r.className = "ga-row";
+    r.innerHTML = '<div><small></small><b></b>' + (sub ? '<span class="sub"></span>' : '') + '</div><button class="copy" type="button">Copiar</button>';
+    r.querySelector("small").textContent = lbl; r.querySelector("b").textContent = val;
+    if (sub) r.querySelector(".sub").textContent = sub;
+    const btn = r.querySelector(".copy");
+    btn.onclick = async () => {
+      const txt = String(val).replace(/[\s-]+/g, "");
+      try { await navigator.clipboard.writeText(txt); }
+      catch(e){ const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch(_){} t.remove(); }
+      btn.textContent = "¡Copiado! ✓"; btn.classList.add("ok");
+      setTimeout(()=>{ btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2000);
+    };
+    $("gaRows").appendChild(r);
+  });
+}
+renderAporte();
 render(); cargar();
 </script>
 </body>
